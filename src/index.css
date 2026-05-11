@@ -1,0 +1,396 @@
+:root {
+  --bg-color: #030303;
+  --text-main: #FAFAFA;
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --surface: rgba(255, 255, 255, 0.03);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --text-muted: rgba(255, 255, 255, 0.5);
+  --text-dim: rgba(255, 255, 255, 0.35);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Hide scrollbar but keep functionality */
+body::-webkit-scrollbar { width: 0; }
+body { scrollbar-width: none; }
+
+
+/* ═══════════════════════════════════════════════
+   GRADIENT LINE — Core Component Styles
+   ═══════════════════════════════════════════════ */
+
+.gradient-line-base {
+  position: absolute;
+  z-index: 1;
+  will-change: transform, opacity;
+}
+
+.gradient-line-glow {
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.3), 0 0 15px rgba(255, 255, 255, 0.15);
+  filter: brightness(1.5) saturate(1.6);
+}
+
+/* Flow: translates background position endlessly */
+.gradient-line-flow {
+  animation: gradientFlow var(--flow-speed, 3s) linear infinite;
+}
+
+@keyframes gradientFlow {
+  0%   { background-position: 0% 0%; }
+  100% { background-position: 0% 100%; }
+}
+
+.gradient-line-horizontal.gradient-line-flow {
+  animation-name: gradientFlowH;
+}
+
+@keyframes gradientFlowH {
+  0%   { background-position: 0% 0%; }
+  100% { background-position: 100% 0%; }
+}
+
+/* Breathe: gentle opacity oscillation */
+.gradient-line-breathe {
+  animation: gradientBreathe 3s ease-in-out infinite alternate;
+}
+
+@keyframes gradientBreathe {
+  0%   { opacity: 0.4; transform: scaleY(0.98); }
+  100% { opacity: 1;   transform: scaleY(1); }
+}
+
+.gradient-line-horizontal.gradient-line-breathe {
+  animation-name: gradientBreatheH;
+}
+
+@keyframes gradientBreatheH {
+  0%   { opacity: 0.4; transform: scaleX(0.98); }
+  100% { opacity: 1;   transform: scaleX(1); }
+}
+
+/* Neon pulse (glow variant) */
+@keyframes neonPulseOpacity {
+  0%   { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+.gradient-line-glow {
+  animation: neonPulseOpacity 2.5s infinite alternate ease-in-out;
+}
+
+
+/* ═══════════════════════════════════════════════
+   GRADIENT DIVIDER
+   ═══════════════════════════════════════════════ */
+
+.gradient-divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 1rem;
+}
+
+.gradient-divider .gradient-line-base {
+  position: relative;
+  flex: 1;
+}
+
+.gradient-divider-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+
+/* ═══════════════════════════════════════════════
+   GRADIENT BORDER
+   ═══════════════════════════════════════════════ */
+
+.gradient-border-outer {
+  display: inline-block;
+  position: relative;
+}
+
+.gradient-border-animated {
+  animation: gradientBorderShift var(--gb-speed, 3s) ease infinite;
+}
+
+@keyframes gradientBorderShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.gradient-border-glow {
+  box-shadow: 0 0 15px rgba(79, 172, 254, 0.2), 0 0 30px rgba(0, 242, 254, 0.1);
+}
+
+.gradient-border-inner {
+  background: var(--bg-color);
+  width: 100%;
+  height: 100%;
+}
+
+
+/* ═══════════════════════════════════════════════
+   GRADIENT UNDERLINE
+   ═══════════════════════════════════════════════ */
+
+.gradient-underline {
+  position: relative;
+  display: inline;
+}
+
+.gradient-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: var(--gu-thickness, 2px);
+  background: var(--gu-gradient);
+  border-radius: 1px;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+.gradient-underline-always::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.gradient-underline-hover::after {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.gradient-underline-hover:hover::after {
+  transform: scaleX(1);
+}
+
+.gradient-underline-glow::after {
+  box-shadow: 0 0 6px rgba(79, 172, 254, 0.4);
+  filter: brightness(1.5);
+}
+
+
+/* ═══════════════════════════════════════════════
+   DEMO PAGE
+   ═══════════════════════════════════════════════ */
+
+.demo-page {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Left scroll track */
+.demo-scroll-track {
+  position: fixed !important;
+  left: 20px;
+  top: 0;
+}
+
+/* Hero */
+.demo-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+  text-align: center;
+  padding: 2rem;
+}
+
+.demo-hero h1 {
+  font-size: 3rem;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+}
+
+.demo-hero p {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 500px;
+}
+
+.demo-content {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 2rem 8rem;
+}
+
+/* Section blocks */
+.demo-section {
+  margin-bottom: 6rem;
+}
+
+.demo-section-header {
+  margin-bottom: 2.5rem;
+}
+
+.demo-section-header h2 {
+  font-size: 1.3rem;
+  font-weight: 400;
+  margin-bottom: 0.4rem;
+}
+
+.demo-section-header p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.demo-example {
+  margin-bottom: 2.5rem;
+}
+
+.demo-example-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-dim);
+  margin-bottom: 0.75rem;
+}
+
+/* Generic showcase box */
+.demo-box {
+  position: relative;
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.demo-box-sm  { height: 80px; }
+.demo-box-md  { height: 140px; }
+.demo-box-lg  { height: 240px; }
+.demo-box-xl  { height: 360px; }
+
+/* Code block */
+.demo-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  color: var(--text-muted);
+  overflow-x: auto;
+  white-space: pre;
+  margin-top: 1rem;
+  line-height: 1.7;
+}
+
+/* Image used in dynamic demo */
+.demo-image-area {
+  display: flex;
+  justify-content: center;
+  padding-top: 160px;
+  position: relative;
+}
+
+.demo-image-wrapper {
+  position: relative;
+  border-radius: 8px;
+  overflow: visible;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.demo-image {
+  display: block;
+  width: 280px;
+  height: auto;
+  border-radius: 8px;
+}
+
+.demo-connector {
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Border demo */
+.demo-border-content {
+  padding: 1.5rem 2rem;
+  text-align: center;
+}
+
+.demo-border-content h3 {
+  font-weight: 400;
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.demo-border-content p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Grid layout for smaller examples */
+.demo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .demo-grid { grid-template-columns: 1fr; }
+  .demo-hero h1 { font-size: 2rem; }
+}
+
+/* Props table */
+.demo-props-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+.demo-props-table th {
+  text-align: left;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.demo-props-table td {
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--surface-border);
+  color: var(--text-muted);
+  vertical-align: top;
+}
+
+.demo-props-table td:first-child {
+  color: var(--text-main);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+}
